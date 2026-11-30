@@ -16,7 +16,7 @@ void parseWord(string, string, vector<char>&, vector<int>&);
 
 int main(){
     //variables
-    string inputWord, filterWord, yellowLocal, greenLocal;
+    string inputWord, filterWord, yellowLocal, greenLocal, colorOrder;
     int i, j, k, z, y, w, check, wordPoints, wordPointsMax, wordIndex;
     vector<char> invalidChar, yellowLetters, greenLetters;
     vector<int> yellowPos, greenPos;
@@ -45,9 +45,37 @@ int main(){
         //optimality at its finest
         int letterCount[26]={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-        cout<<"Please input word "<<j+1<<":"<<endl;
+        cout<<"Please input word "<<j+1<<":";
         cin>>inputWord;
 
+        cout<<"Please input the colors of the letters (g/y/b) (e.g.: ybggy): ";
+        cin>>colorOrder;
+
+        for(i=0 ; i<5 ; i++){
+            //switch me 3 cases cause we CLOWNING in this mf
+            //better take yo sensitive ass to python if else yandere dev ahh
+            switch(colorOrder[i]){
+                case 'g':
+                    greenLetters.push_back(inputWord[i]);
+                    greenPos.push_back(i);
+                    break;
+
+                case 'y':
+                    yellowLetters.push_back(inputWord[i]);
+                    yellowPos.push_back(i);
+                    break;
+
+                case 'b':
+                    invalidChar.push_back(inputWord[i]);
+                    break;
+
+                default:
+                    cout<<"MF HOW MOTHERFUCKING HARD IS IT TO TYPE"<<endl;
+            }
+        }
+
+        /*
+        //old implementation. kinda fuckass because it doesnt really know in the case of input what position you give.
         cout<<"Please input green letters (in a row no spaces, if none input 1) :"<<endl;
         cin>>greenLocal;
         if(greenLocal!="1"){
@@ -79,9 +107,11 @@ int main(){
             //if it got here then its a grey word
             invalidChar.push_back(inputWord[i]);
         }
+        */
 
 
         //filter words from bank
+        cout<<endl<<"All posible words:"<<endl;
         for(z=wordBank.size()-1 ; z>-1 ; z--){
             //reset check
             check=0;
@@ -236,6 +266,10 @@ int main(){
             cout<<wordBank.at(z)<<endl;
         }//end filter word
 
+        if(wordBank.size() == 1){
+            cout<<endl<<"Only possible word: "<<wordBank.at(0)<<endl;
+            return 0;
+        }
         //suggest best words
         /*
          * Ok so how tf do i wanna make this???
@@ -244,8 +278,9 @@ int main(){
 
         //sort based on how popular a letter is
 
-        cout<<endl<<"Best possible word: "<<endl<<endl;
+        cout<<endl<<"Best possible word: ";
         wordPointsMax=0;
+        wordIndex = -1;
         for(z=0 ; z<wordBankPerm.size() ; z++){
             wordPoints=0;
 
@@ -383,13 +418,18 @@ int main(){
             }//end for
         }//end for
 
-        cout<<wordBankPerm.at(wordIndex)<<endl;
+        if(wordIndex == -1)
+            cout<<"No optimal word found please pick manually from teminal"<<endl<<endl;
+        else
+            cout<<wordBankPerm.at(wordIndex)<<endl<<endl;
 
     }//end main wordle loop
 
     return 0;
 }//end main
 
+/*
+//obsolete function
 //fuckass pass by reference function. Ti me potizoun gia na skeftoume oti en o kaliteros tropos toutos. Leontios ahh code
 void parseWord(string inputWord, string local, vector<char> &targetVector, vector<int> &targetPos){
     int i, j;
@@ -403,3 +443,4 @@ void parseWord(string inputWord, string local, vector<char> &targetVector, vecto
         }
     }
 }
+*/
